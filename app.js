@@ -53,12 +53,18 @@ function handleRouting() {
         renderDetailPage('playlist', id);
     } else if (route === 'album' && id) {
         renderDetailPage('album', id);
+    } else if (route === 'artist' && id) {
+        renderDetailPage('artist', id);
+    } else if (route === 'artists') {
+        renderArtistsGrid();
+    } else if (route === 'albums') {
+        renderAlbumsGrid();
     } else if (route === 'liked') {
         renderLikedSongsPage();
     } else if (route === 'search') {
         renderSearchPage();
-    } else if (route === 'podcasts' || route === 'artists' || route === 'albums') {
-        appContent.innerHTML = `<h2>${route.charAt(0).toUpperCase() + route.slice(1)}</h2><p style="color:gray; margin-top:20px;">Tính năng đang được xây dựng...</p>`;
+    } else if (route === 'podcasts') {
+        appContent.innerHTML = `<h2>Podcasts</h2><p style="color:gray; margin-top:20px;">Tính năng đang được xây dựng...</p>`;
     } else if (route === 'credits') {
         renderCreditsPage();
     } else if (route === 'settings') {
@@ -93,18 +99,59 @@ function renderPlaylistsGrid() {
     appContent.innerHTML = html;
 }
 
-// Render trang Chi tiết (Playlist hoặc Album)
+// Render lưới Albums (bố cục giống Playlists)
+function renderAlbumsGrid() {
+    let html = `<h2 style="margin-bottom: 20px;">Albums</h2><div class="grid-cards">`;
+    albumsData.forEach(album => {
+        html += `
+            <div class="card" onclick="window.location.hash = '#/album/${album.id}'">
+                <div class="card-img" style="background-image: url('${album.cover}'); background-size: cover; background-position: center;"></div>
+                <div class="card-title">${album.title}</div>
+                <div class="card-desc">${album.artist} • ${album.songIds.length} bài hát</div>
+            </div>
+        `;
+    });
+    html += `</div>`;
+    appContent.innerHTML = html;
+}
+
+// Render lưới Artists (ô tròn với tên bên dưới)
+function renderArtistsGrid() {
+    let html = `<h2 style="margin-bottom: 20px;">Artists</h2><div class="grid-cards">`;
+    artistsData.forEach(artist => {
+        html += `
+            <div class="card artist-card" onclick="window.location.hash = '#/artist/${artist.id}'">
+                <div class="artist-avatar" style="background-image: url('${artist.cover}');"></div>
+                <div class="card-title">${artist.name}</div>
+                <div class="card-desc">Nghệ sĩ • ${artist.songIds.length} bài hát</div>
+            </div>
+        `;
+    });
+    html += `</div>`;
+    appContent.innerHTML = html;
+}
+
+// Render trang Chi tiết (Playlist, Album hoặc Artist)
 function renderDetailPage(type, id) {
-    let data, title, desc, cover, songIds;
+    let data, title, desc, cover, songIds, label;
 
     if (type === 'playlist') {
         data = playlistsData.find(p => p.id === id);
         if (!data) return;
         title = data.title; desc = data.description; cover = data.cover; songIds = data.songIds;
-    } else {
+        label = 'PLAYLIST';
+    } else if (type === 'album') {
         data = albumsData.find(a => a.id === id);
         if (!data) return;
         title = data.title; desc = data.artist; cover = data.cover; songIds = data.songIds;
+        label = 'ALBUM';
+    } else if (type === 'artist') {
+        data = artistsData.find(a => a.id === id);
+        if (!data) return;
+        title = data.name; desc = 'Nghệ sĩ'; cover = data.cover; songIds = data.songIds;
+        label = 'ARTIST';
+    } else {
+        return;
     }
 
     currentViewQueue = songIds; // Ghi nhớ danh sách bài để Next/Prev biết đường
@@ -112,9 +159,9 @@ function renderDetailPage(type, id) {
     // Tạo Header
     let html = `
         <div class="detail-header">
-            <div class="detail-cover" style="background-image: url('${cover}');"></div>
+            <div class="detail-cover ${type === 'artist' ? 'round' : ''}" style="background-image: url('${cover}');"></div>
             <div class="detail-info">
-                <div class="detail-type">${type === 'playlist' ? 'PLAYLIST' : 'ALBUM'}</div>
+                <div class="detail-type">${label}</div>
                 <h1 class="detail-title">${title}</h1>
                 <div class="detail-meta">${desc} • ${songIds.length} bài hát</div>
             </div>

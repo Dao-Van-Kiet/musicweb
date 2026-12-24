@@ -754,8 +754,8 @@ const albumsData = [
     },
     {
         id: 'al4',
-        title: 'MCK',
-        artist: 'anh chìm loi',
+        title: 'HVL',
+        artist: 'MCK',
         cover: 'media/playlistthumb/hvl.webp',
         songIds: ['s45', 's46', 's47', 's48', 's49', 's50', 's51', 's52', 's53', 's54', 's55', 's56', 's57', 's58', 's59', 's60', 's61', 's62', 's63', 's64', 's65', 's66', 's67', 's68', 's69', 's70', 's71', 's72']
     },
@@ -791,4 +791,22 @@ const playlistsData = [
         cover: 'media/playlistthumb/hvl.webp',
         songIds: ['s45', 's46', 's47', 's48', 's49', 's50', 's51', 's52', 's53', 's54', 's55', 's56', 's57', 's58', 's59', 's60', 's61', 's62', 's63', 's64', 's65', 's66', 's67', 's68', 's69', 's70', 's71', 's72']
     },
+];
+const artistsData = [
+    {
+        id: 'ar-mck',
+        name: 'MCK',
+        cover: 'media/artistcover/hvl.webp',
+        songIds: songsData
+            .filter(s => s.artist.toLowerCase().includes('mck'))
+            .map(s => s.id)
+    },
+    {
+        id: 'ar-ncs',
+        name: 'NCS',
+        cover: 'media/artistcover/ncsthumb.png',
+        songIds: songsData
+            .filter(s => s.source === 'NCS' || s.license === 'NCS')
+            .map(s => s.id)
+    }
 ];
