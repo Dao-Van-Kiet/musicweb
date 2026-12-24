@@ -453,6 +453,7 @@ const songsData = [
         cover: 'media/images/hvl.webp',
         src: 'media/audio/hvl/IDK.m4a',
         duration: '2:59',
+        lyrics: 'lyrics/IDK.lrc',
         license: 'SoundCloud',
         source: 'SoundCloud'
     },

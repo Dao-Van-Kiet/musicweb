@@ -482,7 +482,7 @@ progressBar.addEventListener('click', (e) => {
 function updateVolumeUI() {
     const level = audio.muted ? 0 : audio.volume;
     volumeFill.style.width = level * 100 + '%';
-    btnMute.innerText = (audio.muted || audio.volume === 0) ? '🔇' : '🔊';
+    if (btnMute) btnMute.innerText = (audio.muted || audio.volume === 0) ? '🔇' : '🔊';
 }
 audio.addEventListener('volumechange', updateVolumeUI);
 updateVolumeUI();
@@ -494,9 +494,11 @@ volumeBar.addEventListener('click', (e) => {
     audio.volume = ratio;
 });
 
-btnMute.addEventListener('click', () => {
-    audio.muted = !audio.muted;
-});
+if (btnMute) {
+    btnMute.addEventListener('click', () => {
+        audio.muted = !audio.muted;
+    });
+}
 
 // --- Định dạng thời gian (đã làm tròn xuống vì currentTime là số thập phân) ---
 function formatTime(seconds) {
@@ -525,7 +527,8 @@ sidebarSearchIcon.addEventListener('click', () => {
         searchInputElement.value = '';
         window.location.hash = '#/playlists';
     }
-})
+});
+
 // ==========================================
 // 7. THEME & CREDITS (GIAI ĐOẠN 6)
 // ==========================================
@@ -554,9 +557,6 @@ themeToggleBtn.addEventListener('click', () => {
 });
 
 // --- Render trang Credits ---
-// Cần thêm route 'credits' vào hàm handleRouting() ở trên
-// (Bạn hãy tìm hàm handleRouting và thêm: else if (route === 'credits') { renderCreditsPage(); })
-
 function renderCreditsPage() {
     let html = `
         <h2 style="margin-bottom: 10px;">Credits & Bản quyền</h2>
@@ -597,6 +597,7 @@ function renderCreditsPage() {
 
     appContent.innerHTML = html;
 }
+
 // Render trang Thư viện (Library)
 function renderLibraryPage() {
     let html = `<h2 style="margin-bottom: 20px;">Thư viện của bạn</h2>`;
@@ -640,6 +641,7 @@ function renderLibraryPage() {
 
     appContent.innerHTML = html;
 }
+
 // ==========================================
 // 8. CHỨC NĂNG LYRICS & KARAOKE
 // ==========================================
@@ -680,8 +682,8 @@ function toggleLyricsOverlay(forceState) {
 btnLyrics.addEventListener('click', () => toggleLyricsOverlay());
 lyricsCloseBtn.addEventListener('click', () => toggleLyricsOverlay(false));
 
-// Cập nhật tiêu đề & lời bài hát theo bài đang phát
-function syncLyricsHeaderAndContent() {
+// Cập nhật tiêu đề & tự động tải file .lrc theo bài đang phát
+async function syncLyricsHeaderAndContent() {
     if (!currentSongId) {
         lyricsSongTitle.innerText = 'Chưa phát bài nào';
         lyricsSongArtist.innerText = 'Nghệ sĩ';
@@ -691,14 +693,37 @@ function syncLyricsHeaderAndContent() {
     }
 
     const song = songsData.find(s => s.id === currentSongId);
-    if (song) {
-        lyricsSongTitle.innerText = song.title;
-        lyricsSongArtist.innerText = song.artist;
+    if (!song) return;
+
+    lyricsSongTitle.innerText = song.title;
+    lyricsSongArtist.innerText = song.artist;
+    activeLyricIndex = -1;
+
+    // 1. Ưu tiên lời đã dán / tải tay và lưu trong localStorage
+    if (savedLyricsMap[currentSongId] && savedLyricsMap[currentSongId].length > 0) {
+        currentLyrics = savedLyricsMap[currentSongId];
+        renderLyrics();
+        return;
     }
 
-    currentLyrics = savedLyricsMap[currentSongId] || [];
-    activeLyricIndex = -1;
-    renderLyrics();
+    // 2. Nếu bài có khai báo file .lrc trong data.js thì tự động tải
+    if (song.lyrics) {
+        lyricsBody.innerHTML = `<p class="lyrics-placeholder">Đang tải lời bài hát...</p>`;
+        try {
+            const res = await fetch(encodeURI(song.lyrics));
+            if (!res.ok) throw new Error('Không tìm thấy file lyric');
+            const rawText = await res.text();
+            currentLyrics = parseLrcText(rawText);
+            renderLyrics();
+        } catch (err) {
+            console.warn('Không tải được file lyric:', song.lyrics, err);
+            currentLyrics = [];
+            renderLyrics();
+        }
+    } else {
+        currentLyrics = [];
+        renderLyrics();
+    }
 }
 
 // Parse định dạng .lrc (hỗ trợ [mm:ss.xx] hoặc [mm:ss:xx])
