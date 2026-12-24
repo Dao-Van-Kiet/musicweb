@@ -61,6 +61,8 @@ function handleRouting() {
         appContent.innerHTML = `<h2>${route.charAt(0).toUpperCase() + route.slice(1)}</h2><p style="color:gray; margin-top:20px;">Tính năng đang được xây dựng...</p>`;
     } else if (route === 'credits') {
         renderCreditsPage();
+    } else if (route === 'settings') {
+        renderSettingsPage();
     } else if (route === 'library') {
         renderLibraryPage();
     } else {
@@ -323,8 +325,7 @@ const [btnShuffle, btnPrev, , btnNext, btnRepeat] = document.querySelectorAll('.
 const progressBar = document.getElementById('progress-bar');
 const volumeBar = document.querySelector('.volume-bar');
 const volumeFill = document.querySelector('.volume-fill');
-// ĐÃ SỬA: Lấy đúng nút Loa (thứ 2 trong .player-right vì nút micro đứng đầu)
-const btnMute = document.querySelector('.player-right .control-btn:nth-of-type(2)');
+const btnMute = document.getElementById('btn-mute');
 
 let currentSongId = null;   // Bài đang được nạp vào player
 let queue = [];             // Hàng đợi (mảng id bài hát)
@@ -524,8 +525,7 @@ sidebarSearchIcon.addEventListener('click', () => {
         searchInputElement.value = '';
         window.location.hash = '#/playlists';
     }
-});
-
+})
 // ==========================================
 // 7. THEME & CREDITS (GIAI ĐOẠN 6)
 // ==========================================
@@ -554,6 +554,9 @@ themeToggleBtn.addEventListener('click', () => {
 });
 
 // --- Render trang Credits ---
+// Cần thêm route 'credits' vào hàm handleRouting() ở trên
+// (Bạn hãy tìm hàm handleRouting và thêm: else if (route === 'credits') { renderCreditsPage(); })
+
 function renderCreditsPage() {
     let html = `
         <h2 style="margin-bottom: 10px;">Credits & Bản quyền</h2>
@@ -594,7 +597,6 @@ function renderCreditsPage() {
 
     appContent.innerHTML = html;
 }
-
 // Render trang Thư viện (Library)
 function renderLibraryPage() {
     let html = `<h2 style="margin-bottom: 20px;">Thư viện của bạn</h2>`;
@@ -638,353 +640,204 @@ function renderLibraryPage() {
 
     appContent.innerHTML = html;
 }
-
 // ==========================================
-// 8. TÍNH NĂNG LYRICS & KARAOKE (THEO TỪ)
+// 8. CHỨC NĂNG LYRICS & KARAOKE
 // ==========================================
 const btnLyrics = document.getElementById('btn-lyrics');
 const lyricsOverlay = document.getElementById('lyrics-overlay');
 const lyricsCloseBtn = document.getElementById('lyrics-close-btn');
-const lyricsFileInput = document.getElementById('lyrics-file-input');
+const lyricsSongTitle = document.getElementById('lyrics-song-title');
+const lyricsSongArtist = document.getElementById('lyrics-song-artist');
+const lyricsBody = document.getElementById('lyrics-body');
+
 const lyricsPasteBtn = document.getElementById('lyrics-paste-btn');
 const lyricsPastePanel = document.getElementById('lyrics-paste-panel');
 const lyricsPasteTextarea = document.getElementById('lyrics-paste-textarea');
-const lyricsPasteSubmit = document.getElementById('lyrics-paste-submit');
-const lyricsPasteCancel = document.getElementById('lyrics-paste-cancel');
 const lyricsPasteStatus = document.getElementById('lyrics-paste-status');
-const lyricsBody = document.getElementById('lyrics-body');
-const lyricsSongTitle = document.getElementById('lyrics-song-title');
-const lyricsSongArtist = document.getElementById('lyrics-song-artist');
+const lyricsPasteCancel = document.getElementById('lyrics-paste-cancel');
+const lyricsPasteSubmit = document.getElementById('lyrics-paste-submit');
+const lyricsFileInput = document.getElementById('lyrics-file-input');
 
-// Lưu trữ lời bài hát đã tải theo ID bài hát
-const lyricsStore = {};
-const rawLyricsStore = {};
-let currentLyrics = []; // Mảng các dòng: { time, text, words: [{time, text}] }
-let activeLineIndex = -1;
+// Lưu lời theo từng bài: { [songId]: [{ time: number, text: string }] }
+const savedLyricsMap = JSON.parse(localStorage.getItem('savedLyricsMap')) || {};
+let currentLyrics = [];
+let activeLyricIndex = -1;
 
-// Mở / đóng giao diện Lyrics
-function toggleLyrics() {
-    const isActive = lyricsOverlay.classList.toggle('active');
-    btnLyrics.classList.toggle('active', isActive);
-    if (isActive) {
-        updateLyricsHeader();
-        renderLyrics();
-        syncLyricsWithAudio();
-    } else {
-        closePastePanel();
+// Mở / đóng cửa sổ Lyrics
+function toggleLyricsOverlay(forceState) {
+    const isOpen = typeof forceState === 'boolean'
+        ? forceState
+        : !lyricsOverlay.classList.contains('active');
+
+    lyricsOverlay.classList.toggle('active', isOpen);
+    btnLyrics.classList.toggle('active', isOpen);
+
+    if (isOpen) {
+        syncLyricsHeaderAndContent();
     }
 }
 
-btnLyrics.addEventListener('click', toggleLyrics);
-lyricsCloseBtn.addEventListener('click', () => {
-    lyricsOverlay.classList.remove('active');
-    btnLyrics.classList.remove('active');
-    closePastePanel();
-});
+btnLyrics.addEventListener('click', () => toggleLyricsOverlay());
+lyricsCloseBtn.addEventListener('click', () => toggleLyricsOverlay(false));
 
-function updateLyricsHeader() {
+// Cập nhật tiêu đề & lời bài hát theo bài đang phát
+function syncLyricsHeaderAndContent() {
+    if (!currentSongId) {
+        lyricsSongTitle.innerText = 'Chưa phát bài nào';
+        lyricsSongArtist.innerText = 'Nghệ sĩ';
+        currentLyrics = [];
+        renderLyrics();
+        return;
+    }
+
     const song = songsData.find(s => s.id === currentSongId);
     if (song) {
         lyricsSongTitle.innerText = song.title;
         lyricsSongArtist.innerText = song.artist;
-    } else {
-        lyricsSongTitle.innerText = 'Chưa phát bài nào';
-        lyricsSongArtist.innerText = 'Nghệ sĩ';
     }
-}
 
-// --- Mở / đóng khung Paste lyric ---
-function openPastePanel() {
-    lyricsPastePanel.hidden = false;
-    lyricsPasteBtn.classList.add('active');
-    lyricsPasteStatus.textContent = '';
-    lyricsPasteTextarea.value = (currentSongId && rawLyricsStore[currentSongId]) ? rawLyricsStore[currentSongId] : '';
-    lyricsPasteTextarea.focus();
-}
-
-function closePastePanel() {
-    lyricsPastePanel.hidden = true;
-    lyricsPasteBtn.classList.remove('active');
-    lyricsPasteStatus.textContent = '';
-}
-
-lyricsPasteBtn.addEventListener('click', () => {
-    if (lyricsPastePanel.hidden) {
-        openPastePanel();
-    } else {
-        closePastePanel();
-    }
-});
-
-lyricsPasteCancel.addEventListener('click', closePastePanel);
-
-// Áp dụng nội dung dán từ textarea
-function applyLyricsContent(content, ext = null) {
-    const parsed = ext ? parseLyricsFile(content, ext) : parseAutoLyrics(content);
-    if (currentSongId) {
-        lyricsStore[currentSongId] = parsed;
-        rawLyricsStore[currentSongId] = content;
-    }
-    currentLyrics = parsed;
-    activeLineIndex = -1;
+    currentLyrics = savedLyricsMap[currentSongId] || [];
+    activeLyricIndex = -1;
     renderLyrics();
-    syncLyricsWithAudio();
+}
+
+// Parse định dạng .lrc (hỗ trợ [mm:ss.xx] hoặc [mm:ss:xx])
+function parseLrcText(rawText) {
+    const lines = rawText.split(/\r?\n/);
+    const parsed = [];
+    const timeRegex = /\[(\d{1,2}):(\d{2})(?:[.:](\d{1,3}))?\]/g;
+
+    lines.forEach(line => {
+        const matches = [...line.matchAll(timeRegex)];
+        const text = line.replace(timeRegex, '').trim();
+        if (matches.length === 0 || !text) return;
+
+        matches.forEach(m => {
+            const min = parseInt(m[1], 10);
+            const sec = parseInt(m[2], 10);
+            let ms = 0;
+            if (m[3]) {
+                ms = m[3].length === 1 ? parseInt(m[3], 10) * 100
+                   : m[3].length === 2 ? parseInt(m[3], 10) * 10
+                   : parseInt(m[3], 10);
+            }
+            parsed.push({ time: min * 60 + sec + ms / 1000, text });
+        });
+    });
+
+    parsed.sort((a, b) => a.time - b.time);
     return parsed;
 }
 
-lyricsPasteSubmit.addEventListener('click', () => {
-    const content = lyricsPasteTextarea.value.trim();
-    if (!content) {
-        lyricsPasteStatus.textContent = 'Vui lòng dán lời bài hát trước khi đồng bộ.';
-        lyricsPasteTextarea.focus();
+// Vẽ lời bài hát ra giao diện
+function renderLyrics() {
+    if (!currentLyrics.length) {
+        lyricsBody.innerHTML = `<p class="lyrics-placeholder">Chưa có lời bài hát. Nhấn "Paste lyric" để dán lời hoặc "Tệp" để tải file (.lrc, .srt, .vtt, .txt).</p>`;
         return;
     }
 
-    const parsed = applyLyricsContent(content);
-    if (parsed.length === 0) {
-        lyricsPasteStatus.textContent = 'Không đọc được dòng lời nào từ nội dung đã dán.';
-        return;
-    }
+    lyricsBody.innerHTML = currentLyrics.map((item, idx) =>
+        `<div class="lyric-line" data-index="${idx}" data-time="${item.time}">${item.text}</div>`
+    ).join('');
 
-    closePastePanel();
+    lyricsBody.querySelectorAll('.lyric-line').forEach(el => {
+        el.addEventListener('click', () => {
+            const t = parseFloat(el.dataset.time);
+            if (!isNaN(t) && isFinite(audio.duration)) {
+                audio.currentTime = t;
+            }
+        });
+    });
+}
+
+// Mở / đóng khung Paste lyric
+lyricsPasteBtn.addEventListener('click', () => {
+    const isHidden = lyricsPastePanel.hidden;
+    lyricsPastePanel.hidden = !isHidden;
+    lyricsPasteBtn.classList.toggle('active', isHidden);
+    lyricsPasteStatus.innerText = '';
+    if (isHidden) lyricsPasteTextarea.focus();
 });
 
-// --- Xử lý khi người dùng tải file lên ---
+lyricsPasteCancel.addEventListener('click', () => {
+    lyricsPastePanel.hidden = true;
+    lyricsPasteBtn.classList.remove('active');
+    lyricsPasteStatus.innerText = '';
+});
+
+// Đồng bộ lyric sau khi dán
+lyricsPasteSubmit.addEventListener('click', () => {
+    const raw = lyricsPasteTextarea.value.trim();
+    const parsed = parseLrcText(raw);
+
+    if (!parsed.length) {
+        lyricsPasteStatus.innerText = 'Không tìm thấy mốc thời gian hợp lệ [mm:ss.xx].';
+        return;
+    }
+
+    currentLyrics = parsed;
+    activeLyricIndex = -1;
+    if (currentSongId) {
+        savedLyricsMap[currentSongId] = parsed;
+        localStorage.setItem('savedLyricsMap', JSON.stringify(savedLyricsMap));
+    }
+
+    renderLyrics();
+    lyricsPastePanel.hidden = true;
+    lyricsPasteBtn.classList.remove('active');
+    lyricsPasteStatus.innerText = '';
+});
+
+// Tải file lyric từ máy (.lrc, .srt, .vtt, .txt)
 lyricsFileInput.addEventListener('change', (e) => {
     const file = e.target.files[0];
     if (!file) return;
 
     const reader = new FileReader();
-    reader.onload = (event) => {
-        const content = event.target.result;
-        const ext = file.name.split('.').pop().toLowerCase();
-        applyLyricsContent(content, ext);
-        closePastePanel();
+    reader.onload = () => {
+        const parsed = parseLrcText(String(reader.result || ''));
+        if (parsed.length) {
+            currentLyrics = parsed;
+            activeLyricIndex = -1;
+            if (currentSongId) {
+                savedLyricsMap[currentSongId] = parsed;
+                localStorage.setItem('savedLyricsMap', JSON.stringify(savedLyricsMap));
+            }
+            renderLyrics();
+        }
     };
-    reader.readAsText(file, 'UTF-8');
-    e.target.value = ''; // Reset để có thể chọn lại cùng 1 file nếu cần
+    reader.readAsText(file);
+    e.target.value = '';
 });
 
-// --- Hàm phân tích các định dạng file & nội dung dán ---
-function parseLyricsFile(content, ext) {
-    if (ext === 'lrc') return parseLRC(content);
-    if (ext === 'srt' || ext === 'vtt') return parseSubtitle(content);
-    return parseAutoLyrics(content);
-}
-
-function parseAutoLyrics(content) {
-    if (/\[\d{1,2}:\d{2}(?::\d{2})?(?:[.,]\d{1,3})?\]/.test(content)) {
-        return parseLRC(content);
+// Tự động cập nhật lyric khi đổi bài hoặc đang phát
+audio.addEventListener('loadedmetadata', () => {
+    if (lyricsOverlay.classList.contains('active')) {
+        syncLyricsHeaderAndContent();
     }
-    if (/-->/.test(content)) {
-        return parseSubtitle(content);
-    }
-    return parsePlainText(content);
-}
+});
 
-// Chuyển chuỗi thời gian "01:23.45" hoặc "00:01:23,450" thành giây
-function parseTimeToSeconds(timeStr) {
-    const clean = timeStr.replace(',', '.').trim();
-    const parts = clean.split(':').map(Number);
-    if (parts.length === 3) return parts[0] * 3600 + parts[1] * 60 + parts[2];
-    if (parts.length === 2) return parts[0] * 60 + parts[1];
-    return 0;
-}
+audio.addEventListener('timeupdate', () => {
+    if (!currentLyrics.length || !lyricsOverlay.classList.contains('active')) return;
 
-// 1. Parser cho LRC thường & Enhanced LRC (Karaoke theo từ)
-function parseLRC(text) {
-    const lines = text.split(/\r?\n/);
-    const result = [];
-    const lineTimeRegex = /\[((?:\d{1,2}:)?\d{1,2}:\d{2}(?:[.,]\d{1,3})?)\]/g;
-    const wordTimeRegex = /<((?:\d{1,2}:)?\d{1,2}:\d{2}(?:[.,]\d{1,3})?)>([^<]*)/g;
-
-    lines.forEach(rawLine => {
-        const line = rawLine.trim();
-        if (!line) return;
-
-        // Lấy tất cả mốc thời gian đầu dòng
-        const timeMatches = [...line.matchAll(lineTimeRegex)];
-        if (timeMatches.length === 0) return;
-
-        const lyricText = line.replace(lineTimeRegex, '').trim();
-        const words = [];
-
-        // Kiểm tra xem dòng có chứa thẻ thời gian từng từ <mm:ss.xx> không
-        let wMatch;
-        while ((wMatch = wordTimeRegex.exec(lyricText)) !== null) {
-            words.push({
-                time: parseTimeToSeconds(wMatch[1]),
-                text: wMatch[2]
-            });
-        }
-        wordTimeRegex.lastIndex = 0;
-
-        const plainText = words.length > 0
-            ? words.map(w => w.text).join('')
-            : lyricText;
-
-        timeMatches.forEach(m => {
-            result.push({
-                time: parseTimeToSeconds(m[1]),
-                text: plainText,
-                words: words
-            });
-        });
-    });
-
-    result.sort((a, b) => a.time - b.time);
-    return result;
-}
-
-// 2. Parser cho SRT & WebVTT
-function parseSubtitle(text) {
-    const blocks = text.replace(/\r/g, '').split(/\n\n+/);
-    const result = [];
-
-    blocks.forEach(block => {
-        const lines = block.trim().split('\n');
-        const timeLineIndex = lines.findIndex(l => l.includes('-->'));
-        if (timeLineIndex === -1) return;
-
-        const [startStr] = lines[timeLineIndex].split('-->');
-        const startTime = parseTimeToSeconds(startStr);
-        const rawText = lines.slice(timeLineIndex + 1).join(' ').trim();
-
-        // Hỗ trợ cả thẻ thời gian từng từ trong VTT: <00:01.200>từ
-        const words = [];
-        const vttWordRegex = /<(\d{1,2}:\d{2}(?::\d{2})?[.,]\d{1,3})>([^<]*)/g;
-        let wMatch;
-        while ((wMatch = vttWordRegex.exec(rawText)) !== null) {
-            words.push({
-                time: parseTimeToSeconds(wMatch[1]),
-                text: wMatch[2]
-            });
-        }
-
-        const cleanText = rawText.replace(/<[^>]+>/g, '').trim();
-        if (cleanText) {
-            result.push({
-                time: startTime,
-                text: cleanText,
-                words: words
-            });
-        }
-    });
-
-    result.sort((a, b) => a.time - b.time);
-    return result;
-}
-
-// 3. Parser cho file TXT thuần (Transcript không có timestamp)
-function parsePlainText(text) {
-    return text.split(/\r?\n/)
-        .map(line => line.trim())
-        .filter(Boolean)
-        .map(line => ({
-            time: null,
-            text: line,
-            words: []
-        }));
-}
-
-function escapeHtml(str) {
-    return str
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;')
-        .replace(/'/g, '&#39;');
-}
-
-// --- Render lời bài hát ra giao diện ---
-function renderLyrics() {
-    if (!currentLyrics || currentLyrics.length === 0) {
-        lyricsBody.innerHTML = `<p class="lyrics-placeholder">Chưa có lời bài hát. Nhấn "Paste lyric" để dán lời hoặc "Tệp" để tải file (.lrc, .srt, .vtt, .txt).</p>`;
-        return;
-    }
-
-    lyricsBody.innerHTML = currentLyrics.map((line, i) => {
-        if (line.words && line.words.length > 0) {
-            const wordsHtml = line.words.map((w, wi) =>
-                `<span class="lyric-word" data-line="${i}" data-word="${wi}">${escapeHtml(w.text)}</span>`
-            ).join('');
-            return `<div class="lyric-line" data-index="${i}" onclick="seekToLyric(${i})">${wordsHtml}</div>`;
-        }
-        const safeText = line.text ? escapeHtml(line.text) : '&nbsp;';
-        return `<div class="lyric-line" data-index="${i}" onclick="seekToLyric(${i})">${safeText}</div>`;
-    }).join('');
-}
-
-// Click vào câu hát để tua nhạc
-function seekToLyric(index) {
-    const line = currentLyrics[index];
-    if (line && line.time !== null && isFinite(audio.duration)) {
-        audio.currentTime = line.time;
-    }
-}
-
-// --- Đồng bộ theo thời gian phát nhạc ---
-function syncLyricsWithAudio() {
-    if (!lyricsOverlay.classList.contains('active') || currentLyrics.length === 0) return;
-
-    const currentTime = audio.currentTime;
-    // Bỏ qua nếu là file TXT không có thời gian
-    if (currentLyrics[0].time === null) return;
-
-    // Tìm dòng đang hát
+    const now = audio.currentTime;
     let newIndex = -1;
     for (let i = 0; i < currentLyrics.length; i++) {
-        if (currentTime >= currentLyrics[i].time) {
-            newIndex = i;
-        } else {
-            break;
-        }
+        if (now >= currentLyrics[i].time) newIndex = i;
+        else break;
     }
 
-    // Cập nhật highlight dòng và tự động cuộn
-    if (newIndex !== activeLineIndex) {
+    if (newIndex !== activeLyricIndex) {
         const prevEl = lyricsBody.querySelector('.lyric-line.active');
         if (prevEl) prevEl.classList.remove('active');
 
-        activeLineIndex = newIndex;
-
-        if (activeLineIndex >= 0) {
-            const activeEl = lyricsBody.querySelector(`.lyric-line[data-index="${activeLineIndex}"]`);
-            if (activeEl) {
-                activeEl.classList.add('active');
-                activeEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        activeLyricIndex = newIndex;
+        if (activeLyricIndex !== -1) {
+            const curEl = lyricsBody.querySelector(`.lyric-line[data-index="${activeLyricIndex}"]`);
+            if (curEl) {
+                curEl.classList.add('active');
+                curEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
             }
         }
     }
-
-    // Cập nhật highlight từng từ (Karaoke)
-    if (activeLineIndex >= 0) {
-        const line = currentLyrics[activeLineIndex];
-        if (line.words && line.words.length > 0) {
-            line.words.forEach((w, wi) => {
-                const wordEl = lyricsBody.querySelector(`.lyric-word[data-line="${activeLineIndex}"][data-word="${wi}"]`);
-                if (wordEl) {
-                    wordEl.classList.toggle('word-active', currentTime >= w.time);
-                }
-            });
-        }
-    }
-}
-
-audio.addEventListener('timeupdate', syncLyricsWithAudio);
-
-// Tự động cập nhật lyric khi chuyển sang bài hát khác
-const originalLoadAndPlay = loadAndPlay;
-loadAndPlay = function(song) {
-    originalLoadAndPlay(song);
-    currentLyrics = lyricsStore[song.id] || [];
-    activeLineIndex = -1;
-    updateLyricsHeader();
-    if (!lyricsPastePanel.hidden) {
-        lyricsPasteTextarea.value = rawLyricsStore[song.id] || '';
-    }
-    if (lyricsOverlay.classList.contains('active')) {
-        renderLyrics();
-        syncLyricsWithAudio();
-    }
-};
+});

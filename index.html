@@ -5,7 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Music Web</title>
     <link rel="stylesheet" href="style.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css"/>
+    <link rel="stylesheet" href="settings.css">
+    <link rel=  "stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css"/>
 </head>
 <body>
     
@@ -57,7 +58,9 @@
 
             <div class="topbar-right">
                 <button class="theme-btn" id="theme-toggle" title="Đổi màu giao diện">🎨</button>
-                <div class="user-avatar"></div>
+                <a href="#/settings" class="settings-btn" id="settings-btn" title="Cài đặt" aria-label="Cài đặt">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" viewBox="0 0 256 256"><path d="M136,120v96a8,8,0,0,1-16,0V120a8,8,0,0,1,16,0Zm64,72a8,8,0,0,0-8,8v16a8,8,0,0,0,16,0V200A8,8,0,0,0,200,192Zm24-32H208V40a8,8,0,0,0-16,0V160H176a8,8,0,0,0,0,16h48a8,8,0,0,0,0-16ZM56,160a8,8,0,0,0-8,8v48a8,8,0,0,0,16,0V168A8,8,0,0,0,56,160Zm24-32H64V40a8,8,0,0,0-16,0v88H32a8,8,0,0,0,0,16H80a8,8,0,0,0,0-16Zm72-48H136V40a8,8,0,0,0-16,0V80H104a8,8,0,0,0,0,16h48a8,8,0,0,0,0-16Z"></path></svg>
+                </a>
             </div>
         </header>
 
@@ -140,7 +143,7 @@
                 <button class="control-btn" id="btn-lyrics" title="Lời bài hát">
                     <i class="fa-solid fa-microphone"></i>
                 </button>
-                <button class="control-btn">🔊</button>
+                <button class="control-btn" id="btn-mute" title="Tắt tiếng">🔊</button>
                 <div class="volume-bar">
                     <div class="volume-fill"></div>
                 </div>
@@ -150,6 +153,8 @@
     </main>
 
     <script src="data.js"></script>
+    <script src="eq-data.js"></script>
     <script src="app.js"></script>
+    <script src="settings.js"></script>
 </body>
 </html>
