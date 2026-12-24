@@ -284,17 +284,3 @@
     opacity: 0.9;
     transform: scale(1.02);
 }
-
-.contact-direct {
-    font-size: 13px;
-    color: var(--text-muted);
-}
-
-.contact-direct a {
-    color: var(--accent-color);
-    text-decoration: none;
-}
-
-.contact-direct a:hover {
-    text-decoration: underline;
-}

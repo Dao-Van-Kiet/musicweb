@@ -217,9 +217,6 @@ function renderSettingsPage() {
 
                     <div class="contact-actions">
                         <button type="submit" class="contact-submit-btn">Gửi liên hệ</button>
-                        <span class="contact-direct">
-                            Hoặc bấm: <a href="mailto:kietdao149@gmail.com">kietdao149@gmail.com</a>
-                        </span>
                     </div>
                 </form>
             </section>
