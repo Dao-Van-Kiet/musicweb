@@ -195,3 +195,106 @@
     font-size: 10px;
     color: var(--text-muted);
 }
+
+/* =========================================
+   THẺ LIÊN HỆ (BÊN DƯỚI EQUALIZER)
+   ========================================= */
+.contact-card {
+    background-color: var(--eq-card-bg);
+    border-radius: 12px;
+    padding: 20px;
+    margin-top: 20px;
+}
+
+.contact-title {
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 6px;
+}
+
+.contact-subtitle {
+    font-size: 13px;
+    color: var(--text-muted);
+    margin-bottom: 16px;
+}
+
+.contact-form {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.contact-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.contact-group label {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-main);
+}
+
+.contact-group input,
+.contact-group textarea {
+    width: 100%;
+    padding: 10px 14px;
+    border-radius: 8px;
+    border: 1px solid #333;
+    background-color: #242424;
+    color: var(--text-main);
+    font-size: 14px;
+    outline: none;
+    transition: border-color 0.2s;
+}
+
+.contact-group input:focus,
+.contact-group textarea:focus {
+    border-color: var(--accent-color);
+}
+
+.contact-group textarea {
+    min-height: 110px;
+    resize: vertical;
+}
+
+.contact-actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 4px;
+}
+
+.contact-submit-btn {
+    padding: 10px 22px;
+    border: none;
+    border-radius: 20px;
+    background-color: var(--accent-color);
+    color: #000000;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: opacity 0.2s, transform 0.15s;
+}
+
+.contact-submit-btn:hover {
+    opacity: 0.9;
+    transform: scale(1.02);
+}
+
+.contact-direct {
+    font-size: 13px;
+    color: var(--text-muted);
+}
+
+.contact-direct a {
+    color: var(--accent-color);
+    text-decoration: none;
+}
+
+.contact-direct a:hover {
+    text-decoration: underline;
+}

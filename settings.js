@@ -1,8 +1,7 @@
 /**
  * settings.js
- * Trang Cài đặt (#/settings): chỉ gồm tiêu đề Equalizer, danh sách preset
- * và đồ thị 9 dải tần. Kéo từng điểm lên xuống để chỉnh mức dB.
- * Có nối vào âm thanh thật bằng Web Audio API (xem mục 7 ở cuối file).
+ * Trang Cài đặt (#/settings): gồm Equalizer (9 dải tần) và thẻ Liên hệ
+ * gửi trực tiếp về Gmail qua FormSubmit.
  *
  * Cần nạp sau: data.js, eq-data.js, app.js
  */
@@ -195,6 +194,35 @@ function renderSettingsPage() {
                 ${buildGraphSvg()}
                 <div class="eq-bands">${buildBandsHtml()}</div>
             </section>
+
+            <section class="contact-card">
+                <h3 class="contact-title">Liên hệ</h3>
+                <p class="contact-subtitle">Gửi góp ý hoặc phản hồi trực tiếp về <strong>kietdao149@gmail.com</strong></p>
+
+                <form id="contact-form" class="contact-form">
+                    <div class="contact-group">
+                        <label for="contact-name">Họ và tên</label>
+                        <input type="text" id="contact-name" placeholder="Nhập tên của bạn" required>
+                    </div>
+
+                    <div class="contact-group">
+                        <label for="contact-subject">Tiêu đề</label>
+                        <input type="text" id="contact-subject" placeholder="Chủ đề liên hệ" required>
+                    </div>
+
+                    <div class="contact-group">
+                        <label for="contact-message">Nội dung</label>
+                        <textarea id="contact-message" placeholder="Nhập nội dung cần trao đổi..." required></textarea>
+                    </div>
+
+                    <div class="contact-actions">
+                        <button type="submit" class="contact-submit-btn">Gửi liên hệ</button>
+                        <span class="contact-direct">
+                            Hoặc bấm: <a href="mailto:kietdao149@gmail.com">kietdao149@gmail.com</a>
+                        </span>
+                    </div>
+                </form>
+            </section>
         </div>
     `;
 
@@ -320,6 +348,50 @@ function bindSettingsEvents() {
             markCustom();
         });
     });
+
+    // Đổi cách gửi: gửi thẳng về Gmail qua FormSubmit (không mở Outlook/Mail)
+    const contactForm = document.getElementById('contact-form');
+    if (contactForm) {
+        contactForm.addEventListener('submit', async e => {
+            e.preventDefault();
+
+            const submitBtn = contactForm.querySelector('.contact-submit-btn');
+            const name = document.getElementById('contact-name').value.trim();
+            const subject = document.getElementById('contact-subject').value.trim();
+            const message = document.getElementById('contact-message').value.trim();
+
+            submitBtn.disabled = true;
+            submitBtn.textContent = 'Đang gửi...';
+
+            try {
+                const res = await fetch('https://formsubmit.co/ajax/kietdao149@gmail.com', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Accept': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        name: name,
+                        _subject: `[Liên hệ Music Web] ${subject}`,
+                        message: message,
+                        _captcha: 'false'
+                    })
+                });
+
+                if (res.ok) {
+                    alert('Gửi liên hệ thành công! Cảm ơn bạn.');
+                    contactForm.reset();
+                } else {
+                    alert('Gửi thất bại. Bạn vui lòng thử lại sau nhé.');
+                }
+            } catch (err) {
+                alert('Lỗi kết nối mạng. Không thể gửi liên hệ lúc này.');
+            } finally {
+                submitBtn.disabled = false;
+                submitBtn.textContent = 'Gửi liên hệ';
+            }
+        });
+    }
 }
 
 // ==========================================
