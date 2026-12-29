@@ -433,7 +433,7 @@ const songsData = [
         cover: 'media/images/hvl.webp',
         src: 'media/audio/hvl/IDK.m4a',
         duration: '2:59',
-        lyrics: 'lyrics/IDK.lrc',
+        lyrics: 'lyrics/hvl/IDK.lrc',
         license: 'SoundCloud',
         source: 'SoundCloud'
     },
@@ -454,6 +454,7 @@ const songsData = [
         cover: 'media/images/hvl.webp',
         src: 'media/audio/hvl/Anh Không Muốn Nó Dễ Dàng.m4a',
         duration: '',
+        lyrics: 'lyrics/hvl/anhkhongmuonnodedang.lrc',
         license: 'SoundCloud',
         source: 'SoundCloud'
     },
@@ -464,6 +465,7 @@ const songsData = [
         cover: 'media/images/hvl.webp',
         src: 'media/audio/hvl/Baby (feat. marzuz).m4a',
         duration: '',
+        lyrics: 'lyrics/hvl/baby.lrc',
         license: 'SoundCloud',
         source: 'SoundCloud'
     },
@@ -474,6 +476,7 @@ const songsData = [
         cover: 'media/images/hvl.webp',
         src: 'media/audio/hvl/Yêu Anh Giết Anh.m4a',
         duration: '',
+        lyrics: 'lyrics/hvl/yeuanhgietanh.lrc',
         license: 'SoundCloud',
         source: 'SoundCloud'
     },
@@ -484,6 +487,7 @@ const songsData = [
         cover: 'media/images/hvl.webp',
         src: 'media/audio/hvl/Mắt Môi Tay Chân (feat. Tage).m4a',
         duration: '',
+        lyrics: 'lyrics/hvl/matmoitaychan.lrc',
         license: 'SoundCloud',
         source: 'SoundCloud'
     },
@@ -494,6 +498,7 @@ const songsData = [
         cover: 'media/images/hvl.webp',
         src: 'media/audio/hvl/Đao Của Anh Vừa.m4a',
         duration: '',
+        lyrics: 'lyrics/hvl/daocuaanhvua.lrc',
         license: 'SoundCloud',
         source: 'SoundCloud'
     },
@@ -504,6 +509,7 @@ const songsData = [
         cover: 'media/images/hvl.webp',
         src: 'media/audio/hvl/Là Gì Của Nhau.m4a',
         duration: '',
+        lyrics: 'lyrics/hvl/lagicuanhau.lrc',
         license: 'SoundCloud',
         source: 'SoundCloud'
     },
@@ -514,6 +520,7 @@ const songsData = [
         cover: 'media/images/hvl.webp',
         src: 'media/audio/hvl/Night In Prague.m4a',
         duration: '',
+        lyrics: 'lyrics/hvl/nightinprague.lrc',
         license: 'SoundCloud',
         source: 'SoundCloud'
     },
@@ -524,6 +531,7 @@ const songsData = [
         cover: 'media/images/hvl.webp',
         src: 'media/audio/hvl/Một Cái Ôm.m4a',
         duration: '',
+        lyrics: 'lyrics/hvl/motcaiom.lrc',
         license: 'SoundCloud',
         source: 'SoundCloud'
     },
@@ -534,6 +542,7 @@ const songsData = [
         cover: 'media/images/hvl.webp',
         src: 'media/audio/hvl/Liệm.m4a',
         duration: '',
+        lyrics: 'lyrics/hvl/liem.lrc',
         license: 'SoundCloud',
         source: 'SoundCloud'
     },
@@ -544,6 +553,7 @@ const songsData = [
         cover: 'media/images/hvl.webp',
         src: 'media/audio/hvl/Nếu Như Ta Chẳng Còn (feat. A$AP Ướt Mi).m4a',
         duration: '',
+        lyrics: 'lyrics/hvl/neunhutachangcon.lrc',
         license: 'SoundCloud',
         source: 'SoundCloud'
     },
@@ -554,6 +564,7 @@ const songsData = [
         cover: 'media/images/hvl.webp',
         src: 'media/audio/hvl/Ai Mới Là Kẻ Xấu Xa.m4a',
         duration: '',
+        lyrics: 'lyrics/hvl/aimoilakexauxa.lrc',
         license: 'SoundCloud',
         source: 'SoundCloud'
     },
@@ -564,6 +575,7 @@ const songsData = [
         cover: 'media/images/hvl.webp',
         src: 'media/audio/hvl/Slippery (feat. Tùng Dương).m4a',
         duration: '',
+        lyrics: 'lyrics/hvl/slippery.lrc',
         license: 'SoundCloud',
         source: 'SoundCloud'
     },
@@ -584,6 +596,7 @@ const songsData = [
         cover: 'media/images/hvl.webp',
         src: 'media/audio/hvl/Tây Thi.m4a',
         duration: '',
+        lyrics: 'lyrics/hvl/taythi.lrc',
         license: 'SoundCloud',
         source: 'SoundCloud'
     },
@@ -594,6 +607,7 @@ const songsData = [
         cover: 'media/images/hvl.webp',
         src: 'media/audio/hvl/Hút và Hút.m4a',
         duration: '',
+        lyrics: 'lyrics/hvl/hutvahut.lrc',
         license: 'SoundCloud',
         source: 'SoundCloud'
     },
@@ -604,6 +618,7 @@ const songsData = [
         cover: 'media/images/hvl.webp',
         src: 'media/audio/hvl/Dưa Chua.m4a',
         duration: '',
+        lyrics: 'lyrics/hvl/duachua.lrc',
         license: 'SoundCloud',
         source: 'SoundCloud'
     },
@@ -614,6 +629,7 @@ const songsData = [
         cover: 'media/images/hvl.webp',
         src: 'media/audio/hvl/Xa Xôi (feat. Obito).m4a',
         duration: '',
+        lyrics: 'lyrics/hvl/xaxoi.lrc',
         license: 'SoundCloud',
         source: 'SoundCloud'
     },
@@ -624,6 +640,7 @@ const songsData = [
         cover: 'media/images/hvl.webp',
         src: 'media/audio/hvl/Che Phủ.m4a',
         duration: '',
+        lyrics: 'lyrics/hvl/chephu.lrc',
         license: 'SoundCloud',
         source: 'SoundCloud'
     },
@@ -634,6 +651,7 @@ const songsData = [
         cover: 'media/images/hvl.webp',
         src: 'media/audio/hvl/Oanh M = Thuoc.m4a',
         duration: '',
+        lyrics: 'lyrics/hvl/oanhmthuoc.lrc',
         license: 'SoundCloud',
         source: 'SoundCloud'
     },
@@ -644,6 +662,7 @@ const songsData = [
         cover: 'media/images/hvl.webp',
         src: 'media/audio/hvl/Ghet Xog Lai Thik.m4a',
         duration: '',
+        lyrics: 'lyrics/hvl/ghetxoglaithik.lrc',
         license: 'SoundCloud',
         source: 'SoundCloud'
     },
@@ -654,6 +673,7 @@ const songsData = [
         cover: 'media/images/hvl.webp',
         src: 'media/audio/hvl/Nhìn Kẻ Thù Của Tao.m4a',
         duration: '',
+        lyrics: 'lyrics/hvl/nhinkethucuatao.lrc',
         license: 'SoundCloud',
         source: 'SoundCloud'
     },
@@ -664,6 +684,7 @@ const songsData = [
         cover: 'media/images/hvl.webp',
         src: 'media/audio/hvl/Envy (feat. Thành Draw).m4a',
         duration: '',
+        lyrics: 'lyrics/hvl/envy.lrc',
         license: 'SoundCloud',
         source: 'SoundCloud'
     },
@@ -674,6 +695,7 @@ const songsData = [
         cover: 'media/images/hvl.webp',
         src: 'media/audio/hvl/Không Cần Lo Cho Tao.m4a',
         duration: '',
+        lyrics: 'lyrics/hvl/khongcanlochotao.lrc',
         license: 'SoundCloud',
         source: 'SoundCloud'
     },
@@ -684,6 +706,7 @@ const songsData = [
         cover: 'media/images/hvl.webp',
         src: 'media/audio/hvl/Huh (feat. RPT Orijinn & Thành Draw).m4a',
         duration: '',
+        lyrics: 'lyrics/hvl/huh.lrc',
         license: 'SoundCloud',
         source: 'SoundCloud'
     },
@@ -694,6 +717,7 @@ const songsData = [
         cover: 'media/images/hvl.webp',
         src: 'media/audio/hvl/Nguyễn Văn Mười.m4a',
         duration: '',
+        lyrics: 'lyrics/hvl/nguyenvanmuoi.lrc',
         license: 'SoundCloud',
         source: 'SoundCloud'
     },
@@ -704,6 +728,7 @@ const songsData = [
         cover: 'media/images/hvl.webp',
         src: 'media/audio/hvl/Thịt Lợn.m4a',
         duration: '',
+        lyrics: 'lyrics/hvl/thitlon.lrc',
         license: 'SoundCloud',
         source: 'SoundCloud'
     },
@@ -714,7 +739,7 @@ const songsData = [
         cover: 'media/images/anhsangmandem.webp',
         src: 'media/audio/anhsangmandem/hoá ra… (128kbit_AAC).m4a',
         duration: '3:24',
-        lyrics: 'lyrics/hoara.lrc',
+        lyrics: 'lyrics/anhsangmandem/hoara.lrc',
         license: 'SoundCloud',
         source: 'SoundCloud'
     },
@@ -725,7 +750,7 @@ const songsData = [
         cover: 'media/images/anhsangmandem.webp',
         src: 'media/audio/anhsangmandem/yêu em như… (128kbit_AAC).m4a',
         duration: '2:40',
-        lyrics: 'lyrics/yeuemnhu.lrc',
+        lyrics: 'lyrics/anhsangmandem/yeuemnhu.lrc',
         license: 'SoundCloud',
         source: 'SoundCloud'
     },
@@ -736,7 +761,7 @@ const songsData = [
         cover: 'media/images/anhsangmandem.webp',
         src: 'media/audio/anhsangmandem/mộng tình (128kbit_AAC).m4a',
         duration: '3:19',
-        lyrics: 'lyrics/mongtinh.lrc',
+        lyrics: 'lyrics/anhsangmandem/mongtinh.lrc',
         license: 'SoundCloud',
         source: 'SoundCloud'
     },
@@ -747,7 +772,7 @@ const songsData = [
         cover: 'media/images/anhsangmandem.webp',
         src: 'media/audio/anhsangmandem/đôi mắt kẻ tình si (128kbit_AAC).m4a',
         duration: '3:18',
-        lyrics: 'lyrics/doimatketinhsi.lrc',
+        lyrics: 'lyrics/anhsangmandem/doimatketinhsi.lrc',
         license: 'SoundCloud',
         source: 'SoundCloud'
     },
@@ -758,7 +783,7 @@ const songsData = [
         cover: 'media/images/anhsangmandem.webp',
         src: 'media/audio/anhsangmandem/mới hôm qua (128kbit_AAC).m4a',
         duration: '3:16',
-        lyrics: 'lyrics/moihomqua.lrc',
+        lyrics: 'lyrics/anhsangmandem/moihomqua.lrc',
         license: 'SoundCloud',
         source: 'SoundCloud'
     },
@@ -769,7 +794,7 @@ const songsData = [
         cover: 'media/images/anhsangmandem.webp',
         src: 'media/audio/anhsangmandem/tựa đầu (128kbit_AAC).m4a',
         duration: '3:31',
-        lyrics: 'lyrics/tuadau.lrc',
+        lyrics: 'lyrics/anhsangmandem/tuadau.lrc',
         license: 'SoundCloud',
         source: 'SoundCloud'
     },
@@ -780,7 +805,7 @@ const songsData = [
         cover: 'media/images/anhsangmandem.webp',
         src: 'media/audio/anhsangmandem/hơi thở của gió (128kbit_AAC).m4a',
         duration: '2:32',
-        lyrics: 'lyrics/hoithocuagio.lrc',
+        lyrics: 'lyrics/anhsangmandem/hoithocuagio.lrc',
         license: 'SoundCloud',
         source: 'SoundCloud'
     },
@@ -791,7 +816,7 @@ const songsData = [
         cover: 'media/images/anhsangmandem.webp',
         src: 'media/audio/anhsangmandem/họa nhạc dưới ánh trăng (152kbit_Opus).opus',
         duration: '5:00',
-        lyrics: 'lyrics/hoanhacduoianhtrang.txt',
+        lyrics: 'lyrics/anhsangmandem/hoanhacduoianhtrang.txt',
         license: 'SoundCloud',
         source: 'SoundCloud'
     },
@@ -802,7 +827,7 @@ const songsData = [
         cover: 'media/images/anhsangmandem.webp',
         src: 'media/audio/anhsangmandem/tối nay 2h (128kbit_AAC).m4a',
         duration: '3:22',
-        lyrics: 'lyrics/toinay2h.lrc',
+        lyrics: 'lyrics/anhsangmandem/toinay2h.lrc',
         license: 'SoundCloud',
         source: 'SoundCloud'
     },
@@ -813,7 +838,7 @@ const songsData = [
         cover: 'media/images/anhsangmandem.webp',
         src: 'media/audio/anhsangmandem/ánh sáng • màn đêm (128kbit_AAC).m4a',
         duration: '3:34',
-        lyrics: 'lyrics/anhsangmandem.lrc',
+        lyrics: 'lyrics/anhsangmandem/anhsangmandem.lrc',
         license: 'SoundCloud',
         source: 'SoundCloud'
     },
@@ -824,7 +849,7 @@ const songsData = [
         cover: 'media/images/anhsangmandem.webp',
         src: 'media/audio/anhsangmandem/toidaidot (128kbit_AAC).m4a',
         duration: '3:16',
-        lyrics: 'lyrics/toidaidot.lrc',
+        lyrics: 'lyrics/anhsangmandem/toidaidot.lrc',
         license: 'SoundCloud',
         source: 'SoundCloud'
     },
@@ -835,7 +860,7 @@ const songsData = [
         cover: 'media/images/anhsangmandem.webp',
         src: 'media/audio/anhsangmandem/1001 câu trả lời (128kbit_AAC).m4a',
         duration: '3:01',
-        lyrics: 'lyrics/1001cautraloi.txt',
+        lyrics: 'lyrics/anhsangmandem/1001cautraloi.txt',
         license: 'SoundCloud',
         source: 'SoundCloud'
     },
@@ -846,7 +871,7 @@ const songsData = [
         cover: 'media/images/anhsangmandem.webp',
         src: 'media/audio/anhsangmandem/đường về (128kbit_AAC).m4a',
         duration: '3:12',
-        lyrics: 'lyrics/duongve.lrc',
+        lyrics: 'lyrics/anhsangmandem/duongve.lrc',
         license: 'SoundCloud',
         source: 'SoundCloud'
     },
