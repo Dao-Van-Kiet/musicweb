@@ -707,7 +707,150 @@ const songsData = [
         license: 'SoundCloud',
         source: 'SoundCloud'
     },
-    // PODCAST: đổi title và đường dẫn src cho khớp file của bạn
+    {
+        id: 's73',
+        title: 'hoá ra...',
+        artist: 'Grey D',
+        cover: 'media/images/anhsangmandem.webp',
+        src: 'media/audio/anhsangmandem/hoá ra… (128kbit_AAC).m4a',
+        duration: '3:24',
+        lyrics: 'lyrics/hoara.lrc',
+        license: 'SoundCloud',
+        source: 'SoundCloud'
+    },
+    {
+        id: 's74',
+        title: 'yêu em như...',
+        artist: 'Grey D',
+        cover: 'media/images/anhsangmandem.webp',
+        src: 'media/audio/anhsangmandem/yêu em như… (128kbit_AAC).m4a',
+        duration: '2:40',
+        lyrics: 'lyrics/yeuemnhu.lrc',
+        license: 'SoundCloud',
+        source: 'SoundCloud'
+    },
+    {
+        id: 's75',
+        title: 'mộng tình',
+        artist: 'Grey D',
+        cover: 'media/images/anhsangmandem.webp',
+        src: 'media/audio/anhsangmandem/mộng tình (128kbit_AAC).m4a',
+        duration: '3:19',
+        lyrics: 'lyrics/mongtinh.lrc',
+        license: 'SoundCloud',
+        source: 'SoundCloud'
+    },
+    {
+        id: 's76',
+        title: 'đôi mắt kẻ tình si',
+        artist: 'Grey D, MIN',
+        cover: 'media/images/anhsangmandem.webp',
+        src: 'media/audio/anhsangmandem/đôi mắt kẻ tình si (128kbit_AAC).m4a',
+        duration: '3:18',
+        lyrics: 'lyrics/doimatketinhsi.lrc',
+        license: 'SoundCloud',
+        source: 'SoundCloud'
+    },
+    {
+        id: 's77',
+        title: 'mới hôm qua',
+        artist: 'Grey D',
+        cover: 'media/images/anhsangmandem.webp',
+        src: 'media/audio/anhsangmandem/mới hôm qua (128kbit_AAC).m4a',
+        duration: '3:16',
+        lyrics: 'lyrics/moihomqua.lrc',
+        license: 'SoundCloud',
+        source: 'SoundCloud'
+    },
+    {
+        id: 's78',
+        title: 'tựa đầu',
+        artist: 'Grey D',
+        cover: 'media/images/anhsangmandem.webp',
+        src: 'media/audio/anhsangmandem/tựa đầu (128kbit_AAC).m4a',
+        duration: '3:31',
+        lyrics: 'lyrics/tuadau.lrc',
+        license: 'SoundCloud',
+        source: 'SoundCloud'
+    },
+    {
+        id: 's79',
+        title: 'hơi thở của gió',
+        artist: 'Grey D',
+        cover: 'media/images/anhsangmandem.webp',
+        src: 'media/audio/anhsangmandem/hơi thở của gió (128kbit_AAC).m4a',
+        duration: '2:32',
+        lyrics: 'lyrics/hoithocuagio.lrc',
+        license: 'SoundCloud',
+        source: 'SoundCloud'
+    },
+    {
+        id: 's80',
+        title: 'hoạ nhạc dưới ánh trăng',
+        artist: 'Grey D',
+        cover: 'media/images/anhsangmandem.webp',
+        src: 'media/audio/anhsangmandem/họa nhạc dưới ánh trăng (152kbit_Opus).opus',
+        duration: '5:00',
+        lyrics: 'lyrics/hoanhacduoianhtrang.txt',
+        license: 'SoundCloud',
+        source: 'SoundCloud'
+    },
+    {
+        id: 's81',
+        title: 'tối nay 2h',
+        artist: 'Grey D',
+        cover: 'media/images/anhsangmandem.webp',
+        src: 'media/audio/anhsangmandem/tối nay 2h (128kbit_AAC).m4a',
+        duration: '3:22',
+        lyrics: 'lyrics/toinay2h.lrc',
+        license: 'SoundCloud',
+        source: 'SoundCloud'
+    },
+    {
+        id: 's82',
+        title: 'ánh sáng • màn đêm',
+        artist: 'Grey D',
+        cover: 'media/images/anhsangmandem.webp',
+        src: 'media/audio/anhsangmandem/ánh sáng • màn đêm (128kbit_AAC).m4a',
+        duration: '3:34',
+        lyrics: 'lyrics/anhsangmandem.lrc',
+        license: 'SoundCloud',
+        source: 'SoundCloud'
+    },
+    {
+        id: 's83',
+        title: 'toidaidot',
+        artist: 'Grey D',
+        cover: 'media/images/anhsangmandem.webp',
+        src: 'media/audio/anhsangmandem/toidaidot (128kbit_AAC).m4a',
+        duration: '3:16',
+        lyrics: 'lyrics/toidaidot.lrc',
+        license: 'SoundCloud',
+        source: 'SoundCloud'
+    },
+    {
+        id: 's84',
+        title: '1001 câu trả lời',
+        artist: 'Grey D',
+        cover: 'media/images/anhsangmandem.webp',
+        src: 'media/audio/anhsangmandem/1001 câu trả lời (128kbit_AAC).m4a',
+        duration: '3:01',
+        lyrics: 'lyrics/1001cautraloi.txt',
+        license: 'SoundCloud',
+        source: 'SoundCloud'
+    },
+    {
+        id: 's85',
+        title: 'đường về',
+        artist: 'Grey D',
+        cover: 'media/images/anhsangmandem.webp',
+        src: 'media/audio/anhsangmandem/đường về (128kbit_AAC).m4a',
+        duration: '3:12',
+        lyrics: 'lyrics/duongve.lrc',
+        license: 'SoundCloud',
+        source: 'SoundCloud'
+    },
+// PODCAST
     {
         id: 'pod1',
         type: 'podcast',
@@ -751,6 +894,13 @@ const albumsData = [
         cover: 'media/playlistthumb/hvl.webp',
         songIds: ['s45', 's46', 's47', 's48', 's49', 's50', 's51', 's52', 's53', 's54', 's55', 's56', 's57', 's58', 's59', 's60', 's61', 's62', 's63', 's64', 's65', 's66', 's67', 's68', 's69', 's70', 's71', 's72']
     },
+    {
+        id: 'al5',
+        title: 'Ánh sáng - Màn đêm',
+        artist: 'Grey D',
+        cover: 'media/playlistthumb/anhsangmandem.webp',
+        songIds: ['s73', 's74', 's75', 's76', 's77', 's78', 's79', 's80', 's81', 's82', 's83', 's84', 's85']
+    }
 ];
 
 // 3. Danh sách Playlist
@@ -783,6 +933,13 @@ const playlistsData = [
         cover: 'media/playlistthumb/hvl.webp',
         songIds: ['s45', 's46', 's47', 's48', 's49', 's50', 's51', 's52', 's53', 's54', 's55', 's56', 's57', 's58', 's59', 's60', 's61', 's62', 's63', 's64', 's65', 's66', 's67', 's68', 's69', 's70', 's71', 's72']
     },
+    {
+        id: 'pl5',
+        title: 'Ánh sáng - Màn đêm',
+        description: 'Lặn 2 năm',
+        cover: 'media/playlistthumb/anhsangmandem.webp',
+        songIds: ['s73', 's74', 's75', 's76', 's77', 's78', 's79', 's80', 's81', 's82', 's83', 's84', 's85']
+    }
 ];
 const artistsData = [
     {
@@ -799,6 +956,14 @@ const artistsData = [
         cover: 'media/artistcover/ncsthumb.png',
         songIds: songsData
             .filter(s => s.source === 'NCS' || s.license === 'NCS')
+            .map(s => s.id)
+    },
+    {
+        id: 'ar-greyd',
+        name: 'Grey D',
+        cover: 'media/artistcover/greyd.webp',
+        songIds: songsData
+            .filter(s => s.artist.toLowerCase().includes('grey d'))
             .map(s => s.id)
     }
 ];
