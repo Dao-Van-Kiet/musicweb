@@ -284,3 +284,9 @@
     opacity: 0.9;
     transform: scale(1.02);
 }
+
+.eq-note {
+    font-size: 12px;
+    color: var(--text-muted);
+    margin-bottom: 12px;
+}

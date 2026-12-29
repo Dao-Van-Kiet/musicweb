@@ -61,14 +61,6 @@ function saveEqState() {
 // ==========================================
 // 2. HÀM PHỤ
 // ==========================================
-function escapeHtml(text) {
-    return String(text)
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;');
-}
-
 function formatFreqLong(hz) {
     return hz >= 1000 ? (hz / 1000) + ' kHz' : hz + ' Hz';
 }
@@ -190,6 +182,7 @@ function renderSettingsPage() {
                         ${buildPresetOptions()}
                     </select>
                 </div>
+                <p class="eq-note">EQ chỉ tác động lên nhạc cùng nguồn với trang (hoặc nhạc tải lên). Mở file trực tiếp hay nghe nhạc từ trang khác thì EQ không áp dụng.</p>
                 <div class="eq-values" id="eq-values">${buildValuesHtml()}</div>
                 ${buildGraphSvg()}
                 <div class="eq-bands">${buildBandsHtml()}</div>

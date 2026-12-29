@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Music Web</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%23d4ff00'/%3E%3Cpath d='M12 9l12 7-12 7z'/%3E%3C/svg%3E">
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="settings.css">
     <link rel=  "stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css"/>
@@ -90,9 +91,6 @@
                 </div>
             </div>
             <div class="lyrics-paste-panel" id="lyrics-paste-panel" hidden>
-                <div class="lyrics-paste-hint">
-                    Dán lời bài hát có mốc thời gian <code>[mm:ss.xx]</code> (VD: <code>[00:12.50] Lời bài hát</code>):
-                </div>
                 <textarea id="lyrics-paste-textarea" class="lyrics-paste-textarea" rows="7" placeholder="[00:12.50] Dòng lời thứ nhất&#10;[00:16.20] Dòng lời thứ hai"></textarea>
                 <div class="lyrics-paste-footer">
                     <span class="lyrics-paste-status" id="lyrics-paste-status"></span>
@@ -143,7 +141,7 @@
                 <button class="control-btn" id="btn-lyrics" title="Lời bài hát">
                     <i class="fa-solid fa-microphone"></i>
                 </button>
-                <button class="control-btn" id="btn-mute" title="Tắt tiếng">🔊</button>
+                <button class="control-btn" id="btn-mute" title="Tắt tiếng"><i class="fa-solid fa-volume-high"></i></button>
                 <div class="volume-bar">
                     <div class="volume-fill"></div>
                 </div>

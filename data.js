@@ -127,26 +127,6 @@ const songsData = [
         source: 'NCS'
     },
     {
-        id: 's13',
-        title: 'Sky High',
-        artist: 'Elektronomia',
-        cover: 'media/images/skyhigh.webp',
-        src: '',
-        duration: '3:56',
-        license: 'NCS',
-        source: 'NCS'
-    },
-    {
-        id: 's14',
-        title: 'Deep In Paris',
-        artist: 'LXNDER',
-        cover: 'media/images/deepinparis.webp',
-        src: '',
-        duration: '3:10',
-        license: 'NCS',
-        source: 'NCS'
-    },
-    {
         id: 's15',
         title: 'Where We Started (feat. Jex)',
         artist: 'Lost Sky, Jex',
@@ -727,6 +707,18 @@ const songsData = [
         license: 'SoundCloud',
         source: 'SoundCloud'
     },
+    // PODCAST: đổi title và đường dẫn src cho khớp file của bạn
+    {
+        id: 'pod1',
+        type: 'podcast',
+        title: 'Podcast số 1',
+        artist: 'Vô danh',
+        cover: 'https://picsum.photos/seed/podcast1/300/300',
+        src: 'media/podcast/chualanh.mp3',
+        duration: '',
+        license: 'Cá nhân',
+        source: 'Vô danh'
+    },
 ];
 
 // 2. Danh sách Album
@@ -782,7 +774,7 @@ const playlistsData = [
         title: 'NCS',
         description: 'Nhạc NCS nổ đôm đốp',
         cover: 'media/playlistthumb/ncsthumb.png',
-        songIds: ['s11', 's12', 's13', 's14', 's15', 's16', 's17', 's18', 's19', 's20', 's21', 's22', 's23', 's24', 's25', 's26', 's27', 's28', 's29', 's30', 's31', 's32', 's33', 's34', 's35', 's36', 's37', 's38', 's39', 's40', 's41', 's42', 's43', 's44', 's45', 's46', 's47', 's48', 's49', 's50']
+        songIds: ['s11', 's12', 's15', 's16', 's17', 's18', 's19', 's20', 's21', 's22', 's23', 's24', 's25', 's26', 's27', 's28', 's29', 's30', 's31', 's32', 's33', 's34', 's35', 's36', 's37', 's38', 's39', 's40', 's41', 's42', 's43', 's44']
     },
     {
         id: 'pl4',
