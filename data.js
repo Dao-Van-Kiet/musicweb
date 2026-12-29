@@ -961,7 +961,7 @@ const playlistsData = [
     {
         id: 'pl5',
         title: 'Ánh sáng - Màn đêm',
-        description: 'Lặn 2 năm',
+        description: 'Lặn 2 năm mới thấy',
         cover: 'media/playlistthumb/anhsangmandem.webp',
         songIds: ['s73', 's74', 's75', 's76', 's77', 's78', 's79', 's80', 's81', 's82', 's83', 's84', 's85']
     }
